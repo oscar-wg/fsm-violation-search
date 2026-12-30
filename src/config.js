@@ -1,27 +1,34 @@
-import Vue from 'vue'
-import Axios from 'axios'
-import VueRouter from 'vue-router'
-import Vuei18n from 'vue-i18n'
+import { createRouter, createWebHistory } from 'vue-router'
+import { createI18n } from 'vue-i18n'
 import i18nLocales from './i18n'
 import { routes } from './routes'
 
-Vue.prototype.$http = Axios
+const mappedRoutes = routes.map(route => {
+  if (route.redirect) {
+    return {
+      path: route.path,
+      redirect: route.redirect
+    }
+  }
 
-Vue.use(VueRouter)
-Vue.use(Vuei18n)
-
-const mappedRoutes = routes.map(route => ({
-  ...route,
-  component: () => import(`./pages/${route.page}`)
-}))
+  return {
+    path: route.path,
+    name: route.name,
+    component: () => import(`./pages/${route.page}.vue`)
+  }
+})
 
 export const currentLang = i18nLocales.zhTW
-export const i18n = new Vuei18n({
+export const i18n = createI18n({
+  legacy: false,
+  globalInjection: true,
   locale: 'zhTW',
+  fallbackLocale: 'zhTW',
   messages: i18nLocales
 })
 
-export const router = new VueRouter({
-  mode: 'history',
+export const router = createRouter({
+  history: createWebHistory(),
   routes: mappedRoutes
 })
+

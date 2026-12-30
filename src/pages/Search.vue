@@ -19,8 +19,8 @@
                   <md-field :class="getValidationClass('plateNumber')">
                     <label for="plate-number">車牌號碼</label>
                     <md-input pattern="[A-Za-z0-9]*" name="plate-number" id="plate-number" autocomplete="given-name" v-model="form.plateNumber" :disabled="sending" />
-                    <span class="md-error" v-if="!$v.form.plateNumber.required">Plate number is required</span>
-                    <span class="md-error" v-else-if="!$v.form.plateNumber.minlength || !$v.form.plateNumber.maxlength">Invalid length</span>
+                    <span class="md-error" v-if="!form.plateNumber">Plate number is required</span>
+                    <span class="md-error" v-else-if="form.plateNumber.length < 4 || form.plateNumber.length > 10">Invalid length</span>
                   </md-field>
                 </div>
 
@@ -28,8 +28,8 @@
                   <md-field :class="getValidationClass('vin')">
                     <label for="vin">汽車識別代碼</label>
                     <md-input type="text" pattern="[0-9]*" data-numeric-input name="vin" id="vin" v-model="form.vin" :disabled="sending" :maxlength="4"/>
-                    <span class="md-error" v-if="!$v.form.vin.required">VIN is required</span>
-                    <span class="md-error" v-else-if="!$v.form.vin.minlength || !$v.form.vin.maxlength">Invalid length</span>
+                    <span class="md-error" v-if="!form.vin">VIN is required</span>
+                    <span class="md-error" v-else-if="form.vin.length < 4 || form.vin.length > 4">Invalid length</span>
                   </md-field>
                 </div>
               </div>
@@ -56,7 +56,7 @@
             </md-card-actions>
           </md-card>
 
-          <md-snackbar :md-active.sync="result.notify">{{ result.msg }}</md-snackbar>
+          <md-snackbar v-model:md-active="result.notify">{{ result.msg }}</md-snackbar>
         </div>
       </form>
       <div class="md-layout md-gutter jerky-result md-alignment-top-center">
@@ -87,17 +87,14 @@
 
 <script>
 import { getCookie, setCookie } from '../util/util'
-import { validationMixin } from 'vuelidate'
-import {
-  required,
-  minLength,
-  maxLength
-} from 'vuelidate/lib/validators'
-import 'jquery/dist/jquery.min.js'
+import qrCodeImage from '../assets/qrcode.jpg'
+import PageContainer from '../components/PageContainer.vue'
 
 export default {
   name: 'Search',
-  mixins: [validationMixin],
+  components: {
+    PageContainer
+  },
   data: () => ({
     // apiDomain: 'http://localhost:9002',
     apiDomain: '/api/iJerky',
@@ -111,25 +108,9 @@ export default {
       notify: false,
       msg: ''
     },
-    sending: false
+    sending: false,
+    submitted: false
   }),
-  validations: {
-    form: {
-      plateNumber: {
-        required,
-        minLength: minLength(4),
-        maxLength: maxLength(10)
-      },
-      vin: {
-        required,
-        minLength: minLength(4),
-        maxLength: maxLength(4)
-      },
-      category: {
-        required
-      }
-    }
-  },
   created () {
     this.form.plateNumber = getCookie('plate_number') !== null ? getCookie('plate_number') : ''
     this.form.vin = getCookie('vin') !== null ? getCookie('vin') : ''
@@ -140,12 +121,22 @@ export default {
       window.open(link, '_blank')
     },
     getValidationClass (fieldName) {
-      const field = this.$v.form[fieldName]
-      if (field) {
-        return {
-          'md-invalid': field.$invalid && field.$dirty
-        }
+      return {
+        'md-invalid': this.submitted && !this.isFieldValid(fieldName)
       }
+    },
+    isFieldValid (fieldName) {
+      const value = this.form[fieldName] || ''
+      if (fieldName === 'plateNumber') {
+        return value.length >= 4 && value.length <= 10
+      }
+      if (fieldName === 'vin') {
+        return value.length === 4
+      }
+      return Boolean(value)
+    },
+    isFormValid () {
+      return this.isFieldValid('plateNumber') && this.isFieldValid('vin') && this.isFieldValid('category')
     },
     search () {
       this.sending = true
@@ -157,13 +148,18 @@ export default {
 
       let vm = this
 
-      this.$http.get(this.apiDomain + '/jerkySearch?plate_number=' + this.form.plateNumber + '&vin=' + this.form.vin + '&category=' + this.form.category)
+      this.$http.get(this.apiDomain + '/jerkySearch', {
+        params: {
+          plate_number: this.form.plateNumber,
+          vin: this.form.vin,
+          category: this.form.category
+        }
+      })
         .then(function (response) {
-          if (response.data.status === false || response.data.result.crawlerStatus === false) {
-            vm.result.msg = response.data.result.msg
+          if (response.data.status === false || (response.data.result && response.data.result.crawlerStatus === false)) {
+            vm.result.msg = (response.data.result && response.data.result.msg) || '查詢失敗，請稍候重試。'
           } else {
             vm.jerkys = response.data.result.jerkys
-            console.log(vm.jerkys)
             if (vm.jerkys.length > 0) {
               vm.result.msg = '你有' + vm.jerkys.length + '張未繳費牛肉乾!'
             } else {
@@ -173,23 +169,23 @@ export default {
           vm.result.notify = true
         })
         .catch(function (error) {
-          vm.result.msg = error.response.statusText
+          vm.result.msg = (error.response && error.response.statusText) || '查詢失敗，請稍候重試。'
           vm.result.notify = true
         })
-        .finally(function (resp) {
+        .finally(function () {
           vm.sending = false
         })
     },
     validateForm () {
-      this.$v.$touch()
-      if (!this.$v.$invalid) {
+      this.submitted = true
+      if (this.isFormValid()) {
         this.search()
       }
     }
   },
   computed: {
     qrCodePath () {
-      return require('../../static/qrcode.jpg')
+      return qrCodeImage
     }
   }
 }

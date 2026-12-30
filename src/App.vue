@@ -1,5 +1,5 @@
 <template>
-  <div id="app" class="container">
+  <div class="container">
     <!-- HEADER -->
     <main-header/>
     <!-- MAIN -->
@@ -18,10 +18,10 @@
 </template>
 
 <script>
-import CodeLoading from './components/CodeLoading'
-import MainHeader from './template/MainHeader'
-import MainFooter from './template/MainFooter'
-import MainNav from './template/MainNav'
+import CodeLoading from './components/CodeLoading.vue'
+import MainHeader from './template/MainHeader.vue'
+import MainFooter from './template/MainFooter.vue'
+import MainNav from './template/MainNav.vue'
 export default {
   components: {
     CodeLoading,
@@ -38,9 +38,8 @@ export default {
     this.$router.afterEach(this.afterRouteRender)
   },
   methods: {
-    beforeRouteRender (to, from, next) {
+    beforeRouteRender () {
       this.loading = true
-      next()
     },
     afterRouteRender () {
       this.loading = false
@@ -50,16 +49,21 @@ export default {
 </script>
 
 <style>
-  body {
+  html,
+  body,
+  #app {
     height: 100%;
   }
 
+  body {
+    margin: 0;
+  }
 </style>
 
 <style lang="scss" scoped>
-  @import "~vue-material/src/components/MdAnimation/variables";
-  @import "~vue-material/src/components/MdLayout/mixins";
-  @import "~vue-material/dist/theme/engine";
+  @import "styles/vue-material/MdAnimation/variables";
+  @import "styles/vue-material/MdLayout/mixins";
+  @import "styles/vue-material/theme/engine";
 
   .container {
     min-height: 100%;
@@ -78,7 +82,7 @@ export default {
     padding-top: 56px;
   }
 
-  &.splash >>> {
+  &.splash :deep() {
   .main-header .md-toolbar-row,
   .main-footer-container {
     max-width: 1312px;

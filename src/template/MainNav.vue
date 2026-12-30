@@ -6,7 +6,7 @@
       </md-content>
     </transition>
 
-    <md-drawer md-fixed :md-active.sync="isMenuVisible" @md-closed="hideMenu">
+    <md-drawer md-fixed v-model:md-active="isMenuVisible" @md-closed="hideMenu">
       <md-toolbar class="md-transparent" md-elevation="0">
         <logo-vue-material class="md-icon" animated :blending="false" />
         <span class="md-title">iJerky</span>
@@ -22,12 +22,14 @@
 <script>
 import { mapState, mapMutations } from 'vuex'
 import * as types from '../store/mutation-types'
-import MainNavContent from './MainNavContent'
+import MainNavContent from './MainNavContent.vue'
+import LogoVueMaterial from '../components/LogoVueMaterial.vue'
 
 export default {
   name: 'MainNav',
   components: {
-    MainNavContent
+    MainNavContent,
+    LogoVueMaterial
   },
   data: () => ({
     isMenuVisible: false
@@ -49,17 +51,16 @@ export default {
     })
   },
   created () {
-    this.$router.beforeEach((to, from, next) => {
+    this.$router.beforeEach(() => {
       this.hideMenu()
-      next()
     })
   }
 }
 </script>
 
 <style lang="scss" scoped>
-  @import "~vue-material/src/components/MdAnimation/variables";
-  @import "~vue-material/src/components/MdLayout/mixins";
+  @import "../styles/vue-material/MdAnimation/variables";
+  @import "../styles/vue-material/MdLayout/mixins";
 
   .main-nav {
     width: 230px;

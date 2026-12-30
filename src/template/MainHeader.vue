@@ -21,8 +21,12 @@
 <script>
 import { mapState, mapMutations } from 'vuex'
 import * as types from '../store/mutation-types'
+import LogoVueMaterial from '../components/LogoVueMaterial.vue'
 export default {
   name: 'MainHeader',
+  components: {
+    LogoVueMaterial
+  },
   data: () => ({
     themeMenuActive: false
   }),
@@ -51,9 +55,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  @import "../../node_modules/vue-material/src/components/MdAnimation/variables";
-  @import "../../node_modules/vue-material/src/components/MdElevation/mixins";
-  @import "../../node_modules/vue-material/src/components/MdLayout/mixins";
+  @import "../styles/vue-material/MdAnimation/variables";
+  @import "../styles/vue-material/MdElevation/mixins";
+  @import "../styles/vue-material/MdLayout/mixins";
 
   .main-header {
     margin: auto;
@@ -99,12 +103,12 @@ export default {
       display: none;
     }
 
-    >>> .md-ripple {
+    :deep(.md-ripple) {
       padding: 0;
       overflow: visible;
     }
 
-    >>> .md-button-content {
+    :deep(.md-button-content) {
       display: flex;
       justify-content: center;
       align-items: center;
@@ -161,7 +165,7 @@ export default {
       border-radius: 2px 0 0 2px;
       transform: translate3d(0, -50%, 0);
 
-      >>> .md-list {
+      :deep(.md-list) {
         padding: 4px 0;
         opacity: 1;
 
@@ -185,7 +189,7 @@ export default {
   }
 
   .floating-theme-selector-items {
-    >>> .md-list {
+    :deep(.md-list) {
       padding: 0;
       border-bottom-left-radius: 2px;
 

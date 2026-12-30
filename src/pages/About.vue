@@ -18,7 +18,7 @@
       <div class="md-layout md-gutter md-alignment-top-left">
 
         <div class="md-layout-item md-xsmall-size-100">
-          <md-card class="md-primary" md-theme="nuxt" md-with-hover @click.native="openLink('https://github.com/Oscar-Wg/fsm-violation-search')">
+          <md-card class="md-primary" md-theme="nuxt" md-with-hover @click="openLink('https://github.com/Oscar-Wg/fsm-violation-search')">
             <md-ripple>
               <md-card-header>
                 <md-card-header-text>
@@ -39,7 +39,7 @@
         </div>
 
         <div class="md-layout-item md-xsmall-size-100">
-          <md-card class="md-primary" md-theme="nuxt" md-with-hover @click.native="openLink('http://kamfu.net')">
+          <md-card class="md-primary" md-theme="nuxt" md-with-hover @click="openLink('http://kamfu.net')">
             <md-ripple>
               <md-card-header>
                 <md-card-header-text>
@@ -65,8 +65,15 @@
 </template>
 
 <script>
+import PageContainer from '../components/PageContainer.vue'
+import LogoVueMaterial from '../components/LogoVueMaterial.vue'
+
 export default {
   name: 'About',
+  components: {
+    PageContainer,
+    LogoVueMaterial
+  },
   methods: {
     openLink (link) {
       window.open(link, '_blank')
@@ -76,13 +83,24 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  @import "~vue-material/src/components/MdAnimation/variables";
-  @import "~vue-material/src/components/MdLayout/mixins";
-  @import "~vue-material/dist/theme/engine";
-  @import "~vue-material/dist/components/MdCard/theme";
+  @import "../styles/vue-material/MdAnimation/variables";
+  @import "../styles/vue-material/MdLayout/mixins";
+  @import "../styles/vue-material/theme/engine";
+  @import "../styles/vue-material/theme/engine";
 
   .home-header {
     text-align: center;
+  }
+
+  :deep(.md-card.md-primary) {
+    background: #fff !important;
+    color: rgba(0, 0, 0, 0.87) !important;
+  }
+
+  :deep(.md-card-media img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .home-logo {
