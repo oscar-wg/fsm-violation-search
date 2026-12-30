@@ -99,12 +99,12 @@ export default {
       display: none;
     }
 
-    >>> .md-ripple {
+    ::v-deep .md-ripple {
       padding: 0;
       overflow: visible;
     }
 
-    >>> .md-button-content {
+    ::v-deep .md-button-content {
       display: flex;
       justify-content: center;
       align-items: center;
@@ -161,7 +161,7 @@ export default {
       border-radius: 2px 0 0 2px;
       transform: translate3d(0, -50%, 0);
 
-      >>> .md-list {
+      ::v-deep .md-list {
         padding: 4px 0;
         opacity: 1;
 
@@ -185,7 +185,7 @@ export default {
   }
 
   .floating-theme-selector-items {
-    >>> .md-list {
+    ::v-deep .md-list {
       padding: 0;
       border-bottom-left-radius: 2px;
 

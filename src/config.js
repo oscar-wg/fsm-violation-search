@@ -12,7 +12,7 @@ Vue.use(Vuei18n)
 
 const mappedRoutes = routes.map(route => ({
   ...route,
-  component: () => import(`./pages/${route.page}`)
+  component: () => import(`./pages/${route.page}.vue`)
 }))
 
 export const currentLang = i18nLocales.zhTW

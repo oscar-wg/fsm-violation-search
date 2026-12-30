@@ -25,9 +25,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  @import "~vue-material/src/components/MdAnimation/variables";
-  @import "~vue-material/src/components/MdLayout/mixins";
-  @import "~vue-material/dist/theme/engine";
+  @import "vue-material/src/components/MdAnimation/variables";
+  @import "vue-material/src/components/MdLayout/mixins";
+  @import "vue-material/dist/theme/engine";
 
   .main-footer {
     height: 96px;

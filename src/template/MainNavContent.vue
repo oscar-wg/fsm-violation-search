@@ -34,7 +34,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  @import "~vue-material/dist/theme/engine";
+  @import "vue-material/dist/theme/engine";
 
   .md-theme-default a:not(.md-button):hover {
     text-decoration: none;

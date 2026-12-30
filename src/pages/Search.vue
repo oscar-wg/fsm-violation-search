@@ -93,7 +93,7 @@ import {
   minLength,
   maxLength
 } from 'vuelidate/lib/validators'
-import 'jquery/dist/jquery.min.js'
+import qrCodeImage from '../assets/qrcode.jpg'
 
 export default {
   name: 'Search',
@@ -157,13 +157,18 @@ export default {
 
       let vm = this
 
-      this.$http.get(this.apiDomain + '/jerkySearch?plate_number=' + this.form.plateNumber + '&vin=' + this.form.vin + '&category=' + this.form.category)
+      this.$http.get(this.apiDomain + '/jerkySearch', {
+        params: {
+          plate_number: this.form.plateNumber,
+          vin: this.form.vin,
+          category: this.form.category
+        }
+      })
         .then(function (response) {
-          if (response.data.status === false || response.data.result.crawlerStatus === false) {
-            vm.result.msg = response.data.result.msg
+          if (response.data.status === false || (response.data.result && response.data.result.crawlerStatus === false)) {
+            vm.result.msg = (response.data.result && response.data.result.msg) || '查詢失敗，請稍候重試。'
           } else {
             vm.jerkys = response.data.result.jerkys
-            console.log(vm.jerkys)
             if (vm.jerkys.length > 0) {
               vm.result.msg = '你有' + vm.jerkys.length + '張未繳費牛肉乾!'
             } else {
@@ -173,10 +178,10 @@ export default {
           vm.result.notify = true
         })
         .catch(function (error) {
-          vm.result.msg = error.response.statusText
+          vm.result.msg = (error.response && error.response.statusText) || '查詢失敗，請稍候重試。'
           vm.result.notify = true
         })
-        .finally(function (resp) {
+        .finally(function () {
           vm.sending = false
         })
     },
@@ -189,7 +194,7 @@ export default {
   },
   computed: {
     qrCodePath () {
-      return require('../../static/qrcode.jpg')
+      return qrCodeImage
     }
   }
 }

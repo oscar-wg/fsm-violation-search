@@ -34,8 +34,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  @import "~vue-material/src/components/MdAnimation/variables";
-  @import "~vue-material/dist/theme/engine";
+  @import "vue-material/src/components/MdAnimation/variables";
+  @import "vue-material/dist/theme/engine";
 
   .page-container.centered {
     max-width: 1100px;
@@ -60,7 +60,7 @@ export default {
     transform: translate3d(0, 0, 0);
   }
 
-  >>> .page-container-section {
+  ::v-deep .page-container-section {
     letter-spacing: .01em;
     line-height: 1.6em;
 

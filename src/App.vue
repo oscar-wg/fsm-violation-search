@@ -57,9 +57,9 @@ export default {
 </style>
 
 <style lang="scss" scoped>
-  @import "~vue-material/src/components/MdAnimation/variables";
-  @import "~vue-material/src/components/MdLayout/mixins";
-  @import "~vue-material/dist/theme/engine";
+  @import "vue-material/src/components/MdAnimation/variables";
+  @import "vue-material/src/components/MdLayout/mixins";
+  @import "vue-material/dist/theme/engine";
 
   .container {
     min-height: 100%;
@@ -78,7 +78,7 @@ export default {
     padding-top: 56px;
   }
 
-  &.splash >>> {
+  &.splash ::v-deep {
   .main-header .md-toolbar-row,
   .main-footer-container {
     max-width: 1312px;

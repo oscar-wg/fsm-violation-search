@@ -3,8 +3,8 @@
 </template>
 
 <style lang="scss">
-  @import "~vue-material/src/components/MdAnimation/variables";
-  @import "~vue-material/dist/theme/engine";
+  @import "vue-material/src/components/MdAnimation/variables";
+  @import "vue-material/dist/theme/engine";
 
   .logo-vue-material {
     $hue1: blue, red, pink, green, indigo, amber;
@@ -80,6 +80,7 @@
 
 <script>
 import MdSvgLoader from 'vue-material/src/components/MdSvgLoader/MdSvgLoader'
+import iJerkyLogo from '../assets/iJerky-logo.svg'
 
 export default {
   name: 'LogoVueMaterial',
@@ -111,7 +112,7 @@ export default {
   },
   computed: {
     iJerkyLogoPath () {
-      return require('../../static/iJerky-logo.svg')
+      return iJerkyLogo
     }
   }
 }

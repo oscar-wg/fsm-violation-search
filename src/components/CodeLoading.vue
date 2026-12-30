@@ -16,7 +16,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  @import "~vue-material/src/components/MdAnimation/variables";
+  @import "vue-material/src/components/MdAnimation/variables";
 
   .code-loading {
     min-height: 150px;
