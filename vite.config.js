@@ -1,7 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
-import vue2 from '@vitejs/plugin-vue2'
+import vue from '@vitejs/plugin-vue'
 
 function copyRootIndex () {
   return {
@@ -26,18 +26,21 @@ export default defineConfig(({ command, mode }) => {
     define: {
       'process.env.NODE_ENV': JSON.stringify(mode)
     },
-    plugins: [vue2(), isBuild && copyRootIndex()].filter(Boolean),
+    plugins: [vue(), isBuild && copyRootIndex()].filter(Boolean),
     resolve: {
       extensions: ['.mjs', '.js', '.json', '.vue'],
       alias: {
-        vue: 'vue/dist/vue.esm.js',
-        '@': resolve(__dirname, 'src')
+        '@': resolve(__dirname, 'src'),
+        '@material': resolve(__dirname, 'src/styles/vue-material')
       }
     },
     css: {
       preprocessorOptions: {
         scss: {
-          loadPaths: [resolve(__dirname, 'node_modules')],
+          loadPaths: [
+            resolve(__dirname, 'src/styles/vue-material'),
+            resolve(__dirname, 'node_modules')
+          ],
           silenceDeprecations: ['import', 'global-builtin', 'slash-div', 'color-functions', 'legacy-js-api']
         }
       }

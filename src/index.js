@@ -1,40 +1,21 @@
-import Vue from 'vue'
-import { sync } from 'vuex-router-sync'
-import VueMaterial from 'vue-material'
-import 'vue-material/dist/vue-material.min.css'
-import 'vue-material/dist/theme/default.css'
+import { createApp } from 'vue'
+import axios from 'axios'
+import Material from './material'
+import './styles/vue-material/vue-material.min.css'
+import './styles/vue-material/theme/default.css'
 
 import App from './App.vue'
 import { i18n, router } from './config'
 import store from './store'
-import './components'
 
-Vue.config.productionTip = false
-Vue.use(VueMaterial)
+const app = createApp(App)
 
-Vue.material.locale.dateFormat = 'YYYY/MM/DD'
+app.config.globalProperties.$http = axios
+app.use(router)
+app.use(store)
+app.use(i18n)
+app.use(Material)
 
-Vue.material = {
-  ...Vue.material,
-  locale: {
-    ...Vue.material.locale,
-    dateFormat: 'YYYY/MM/DD',
-    firstDayOfAWeek: 1
-  }
-}
-
-sync(store, router)
-
-document.addEventListener('DOMContentLoaded', () => {
-  const app = new Vue({
-    name: 'Root',
-    router,
-    store,
-    i18n,
-    render: mount => mount(App)
-  })
-
-  router.onReady(() => {
-    app.$mount('#app')
-  })
+router.isReady().then(() => {
+  app.mount('#app')
 })

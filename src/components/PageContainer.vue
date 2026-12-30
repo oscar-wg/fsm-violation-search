@@ -27,15 +27,14 @@ export default {
     })
   },
   created () {
-    this.$material.theming.theme = this.currentTheme
     this.setPageTitle(this.title)
   }
 }
 </script>
 
 <style lang="scss" scoped>
-  @import "vue-material/src/components/MdAnimation/variables";
-  @import "vue-material/dist/theme/engine";
+  @import "../styles/vue-material/MdAnimation/variables";
+  @import "../styles/vue-material/theme/engine";
 
   .page-container.centered {
     max-width: 1100px;
@@ -60,7 +59,7 @@ export default {
     transform: translate3d(0, 0, 0);
   }
 
-  ::v-deep .page-container-section {
+  :deep(.page-container-section) {
     letter-spacing: .01em;
     line-height: 1.6em;
 

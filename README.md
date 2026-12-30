@@ -15,7 +15,7 @@
   </a>
 </p>
 
-非官方澳門交通事務局（FSM）交通違例查詢工具。後端按原有流程向 FSM 網站查詢，前端使用 Vue 2 與 Vue-Material，介面為繁體中文。
+非官方澳門交通事務局（FSM）交通違例查詢工具。後端按原有流程向 FSM 網站查詢，前端使用 Vue 3，介面維持原本的 Vue-Material 風格與繁體中文。
 
 正式環境入口維持 `https://oscarwong.servehttp.com/iJerky/`。前端資源使用 `/iJerky/` 公開路徑，API 路徑維持 `/api/iJerky`。
 
@@ -95,5 +95,5 @@ npm test
 
 ## Credits and Thanks
 
-* Thanks to the [Vue-Material](https://github.com/vuematerial/vue-material) author for providing such a good UI.
+* Thanks to the [Vue-Material](https://github.com/vuematerial/vue-material) author for the original UI styling, which this Vue 3 version continues to follow.
 * Thanks to the [FSM](https://www.fsm.gov.mo/webticket/default.aspx) of Macau for providing the public enquiry pages.

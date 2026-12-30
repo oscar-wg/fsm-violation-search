@@ -1,6 +1,8 @@
 <template>
   <div class="main-nav-content">
-    <router-link to="/iJerky" exact>{{ $t('pages.search.title') }}</router-link>
+    <router-link to="/iJerky" custom v-slot="{ href, navigate, isExactActive }">
+      <a :href="href" :class="{ 'router-link-active': isExactActive, 'router-link-exact-active': isExactActive }" @click="navigate">{{ $t('pages.search.title') }}</a>
+    </router-link>
     <router-link to="/iJerky/about">{{ $t('pages.about.title') }}</router-link>
   </div>
 </template>
@@ -34,7 +36,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  @import "vue-material/dist/theme/engine";
+  @import "../styles/vue-material/theme/engine";
 
   .md-theme-default a:not(.md-button):hover {
     text-decoration: none;

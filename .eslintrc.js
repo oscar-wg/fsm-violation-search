@@ -10,7 +10,7 @@ module.exports = {
     sourceType: 'module'
   },
   extends: [
-    'plugin:vue/essential',
+    'plugin:vue/vue3-essential',
     'eslint:recommended'
   ],
   plugins: [
